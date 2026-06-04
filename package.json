@@ -13,6 +13,7 @@
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.16.9",
     "preact": "^10.28.2",
+    "rehype-add-classes": "^1.0.0",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

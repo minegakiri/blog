@@ -3,33 +3,106 @@ import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
 ---
 <BaseLayout pageTitle={frontmatter.title}>
-    <p>{frontmatter.pubDate.toString().slice(0,10)}</p>
-    <p><em>{frontmatter.description}</em></p>
-    <p>著者: {frontmatter.author}</p>
-    <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} />
-    <div class="tags">
-        {frontmatter.tags.map((tag: string) => (
-            <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>
-        ))}
+  <div class="container" style="margin-top: 2.5rem; margin-bottom: 5rem;">
+    <div class="row">
+      <div class="col s12 l10 offset-l1">
+        
+        <header class="post-header" style="margin-bottom: 2.5rem;">
+          <h1 class="grey-text text-darken-4" style="font-weight: 400; font-size: 2.6rem; line-height: 1.3; margin-bottom: 1.5rem;">
+            {frontmatter.title}
+          </h1>
+          
+          <div class="post-meta grey-text text-darken-1" style="display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.95rem; margin-bottom: 1.5rem;">
+            <span style="display: flex; align-items: center; gap: 6px;">
+              <i class="material-icons" style="font-size: 1.5rem;">date_range</i>
+              {frontmatter.pubDate.toString().slice(0, 10)}
+            </span>
+            {frontmatter.updateDate && (<span style="display: flex; align-items: center; gap: 6px;">
+              <i class="material-icons" style="font-size: 1.5rem;">update</i>
+              {frontmatter.updateDate.toString().slice(0, 10)}
+            </span>)}
+          </div>
+
+          {frontmatter.description && (
+            <p class="flow-text grey-text text-darken-2" style="font-size: 1.15rem; line-height: 1.6; border-left: 4px solid #6200ee; padding-left: 1.2rem; margin: 2rem 0;">
+              {frontmatter.description}
+            </p>
+          )}
+
+          <div class="tags" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            {frontmatter.tags.map((tag: string) => (
+              <a href={`/tags/${tag}`} class="chip waves-effect waves-purple grey lighten-4 grey-text text-darken-3" style="display: inline-flex; align-items: center; height: 32px; line-height: 32px; border-radius: 16px; padding: 0 12px;">
+                <i class="material-icons left" style="font-size: 14px; margin-right: 4px; line-height: 32px;">label</i>
+                {tag}
+              </a>
+            ))}
+          </div>
+        </header>
+
+        {frontmatter.image && (
+          <div class="post-image" style="margin-bottom: 3.5rem; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);">
+            <img src={frontmatter.image.url} alt={frontmatter.image.alt} class="responsive-img" style="width: 100%; display: block;" />
+          </div>
+        )}
+
+        <article class="markdown-body" style="font-size: 1.1rem; line-height: 1.85; color: #212121;">
+          <slot />
+        </article>
+
+      </div>
     </div>
-    <slot />
+  </div>
 </BaseLayout>
-<style>
-  a {
-    color: #00539F;
+
+<style is:global>
+  /* タグ（Chip）のホバー時に少し影をつけて浮かせる */
+  .chip {
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .chip:hover {
+    background-color: #e0e0e0 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
+  /* 本文内の見出し（H2, H3）を Material Design 風に整える */
+  .markdown-body p {
+    margin: 1.5rem 0;
+  }
+  
+  .markdown-body h2 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-top: 3.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.6rem;
+    color: #212121;
   }
 
-  .tag {
-    margin: 0.25em;
-    border: dotted 1px #a1a1a1;
-    border-radius: .5em;
-    padding: .5em 1em;
-    font-size: 1.15em;
-    background-color: #F8FCFD;
+  .markdown-body h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #424242;
+  }
+
+  /* リンクの色をMaterializeのプライマリ（紫系）に合わせる */
+  .markdown-body a {
+    color: #6200ee;
+    text-decoration: underline;
+  }
+  .markdown-body a:hover {
+    color: #3700b3;
+  }
+
+  .markdown-body pre {
+    padding: 1.2rem;
+    border-radius: 4px;
+    overflow-x: auto;
+  }
+  .markdown-body pre code {
+    background-color: transparent;
+    padding: 0;
   }
 </style>
