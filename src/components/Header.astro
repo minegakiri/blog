@@ -1,12 +1,28 @@
 ---
-import Navigation from "./Navigation.astro";
----
 
-<header>
-    <div class="flex justify-between items-baseline">
-        <h1 class="text-2xl font-semibold m-1">切り紙.ねっと</h1>
-        <nav>
-            <Navigation />
-        </nav>
-    </div>
-</header>
+---
+<div class="navbar-fixed">
+    <nav class="deep-purple darken-2"> <div class="nav-wrapper container">
+        <a href="/" class="brand-logo">kirigami.net</a>
+        <ul id="nav-mobile" class="right hide-on-med-and-down">
+            <li><a href="/" class="header-link"><i class='material-icons-sharp header-icon' style="font-size: 24px;">home</i>Home</a></li>
+            <li><a href="/about" class="header-link"><i class='material-icons-outlined header-icon' style="font-size: 24px;">info</i>About</a></li>
+            <li><a href="/blog" class="header-link"><i class='material-icons-sharp header-icon' style="font-size: 24px;">article</i>Blog</a></li>
+        </ul>
+        </div>
+    </nav>
+</div>
+
+<style>
+  .header-link {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .header-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: ;
+  }
+</style>

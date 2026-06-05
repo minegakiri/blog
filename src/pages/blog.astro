@@ -1,14 +1,94 @@
 ---
 import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BlogPost from '../components/BlogPost.astro';
-const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
+
+// 記事データを全取得し、新しい順にソート
+const allPosts = Object.values(import.meta.glob('./posts/**/*.md', { eager: true }))
+  .sort((a: any, b: any) => {
+    const dateA = a.frontmatter.pubDate ? new Date(a.frontmatter.pubDate) : new Date(0);
+    const dateB = b.frontmatter.pubDate ? new Date(b.frontmatter.pubDate) : new Date(0);
+    return dateB.getTime() - dateA.getTime();
+  });
+
+const iconClassMap = {
+  filled: 'material-icons',
+  outlined: 'material-icons-outlined',
+  sharp: 'material-icons-sharp',
+  twotone: 'material-icons-two-tone',
+} as const;
+
 const pageTitle = "Blog";
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-    <p>ここには、私がAstroを学んでいく旅の様子を投稿します。</p>
-    <ul>
-    {allPosts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} />)}
-    </ul>
+  <h3 class="center">Blog</h3>
+  <div class="container" style="margin-top: 3rem; margin-bottom: 4rem;">
+    
+    <div class="row">
+      {allPosts.map((post: any) => (
+        
+        <div class="col s12 m6 l4" style="margin-bottom: 1rem;">
+          
+          <div class="card hoverable" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; overflow: hidden;">
+            
+            <div class="card-content" style="flex-grow: 1; padding: 24px;">
+              
+              <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 1.2rem;">
+                
+                <div class="indigo lighten-5 indigo-text text-darken-2" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;">
+                  <i class={iconClassMap[post.frontmatter.iconStyle as keyof typeof iconClassMap] ?? 'material-icons-outlined'} style="font-size: 25px;">{post.frontmatter.icon || 'article'}</i>
+                </div>
+                
+                <span class="card-title" style="margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.4;">
+                  <a href={post.url} class="grey-text text-darken-4" style="text-decoration: none; transition: color 0.2s;">
+                    {post.frontmatter.title}
+                  </a>
+                </span>
+              </div>
+
+              {post.frontmatter.pubDate && (
+                <p class="grey-text text-darken-1" style="font-size: 0.85rem; display: flex; align-items: center; gap: 6px; margin-bottom: 1.2rem;">
+                  <i class="material-icons" style="font-size: 1rem;">schedule</i>
+                  {post.frontmatter.pubDate.toString().slice(0, 10)}
+                </p>
+              )}
+
+              <p class="grey-text text-darken-3" style="font-size: 0.95rem; line-height: 1.6; margin: 0;">
+                {post.frontmatter.description}
+              </p>
+            </div>
+
+            <div class="card-action" style="background: transparent; border-top: 1px solid rgba(0,0,0,0.06); padding: 16px 24px;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                {post.frontmatter.tags && post.frontmatter.tags.map((tag: string) => (
+                  <a href={`/tags/${tag}`} class="chip grey lighten-4 grey-text text-darken-3 waves-effect" style="margin: 0; height: 26px; line-height: 26px; font-size: 0.8rem; border-radius: 4px; padding: 0 10px;">
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+          </div>
+          
+        </div>
+      ))}
+    </div>
+    
+  </div>
 </BaseLayout>
+
+<style>
+  /* Materializeデフォルトのリンク色や、aタグ化したchipの挙動をブログ用に微調整 */
+  .card-title a:hover {
+    color: #3f51b5 !important; /* ホバー時にインディゴ色に */
+  }
+  .card-action a.chip {
+    text-transform: none;
+    font-weight: normal;
+    color: #424242 !important;
+    transition: background-color 0.2s;
+  }
+  .card-action a.chip:hover {
+    background-color: #e0e0e0 !important;
+  }
+</style>
