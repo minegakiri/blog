@@ -47,9 +47,21 @@ const pageTitle = "Blog";
               </div>
 
               {post.frontmatter.pubDate && (
-                <p class="grey-text text-darken-1" style="font-size: 0.85rem; display: flex; align-items: center; gap: 6px; margin-bottom: 1.2rem;">
-                  <i class="material-icons" style="font-size: 1rem;">schedule</i>
-                  {post.frontmatter.pubDate.toString().slice(0, 10)}
+                <p
+                  class="grey-text text-darken-1"
+                  style="font-size: 0.85rem; display: flex; align-items: center; gap: 12px; margin-bottom: 1.2rem;"
+                >
+                  <span style="display: flex; align-items: center; gap: 6px;">
+                    <i class="material-icons" style="font-size: 1rem;">schedule</i>
+                    {post.frontmatter.pubDate.toString().slice(0, 10)}
+                  </span>
+
+                  {post.frontmatter.updateDate && (
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                      <i class="material-icons" style="font-size: 1rem;">update</i>
+                      {post.frontmatter.updateDate.toString().slice(0, 10)}
+                    </span>
+                  )}
                 </p>
               )}
 
