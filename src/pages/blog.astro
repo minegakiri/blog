@@ -16,11 +16,9 @@ const pageTitle = "Blog";
 <BaseLayout pageTitle={pageTitle}>
   <h3 class="center">Blog</h3>
   <div class="container" style="margin-top: 3rem; margin-bottom: 4rem;">
-    <div class="row">
+    <div class="post-grid">
       {allPosts.map((post: any) => (
-        <div class="col s12 m6 l4" style="margin-bottom: 1rem;">
-          <BlogPost post={post} />
-        </div>
+        <BlogPost post={post} />
       ))}
     </div>
   </div>

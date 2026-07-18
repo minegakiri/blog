@@ -1,3 +1,21 @@
 html {
   overflow-y: scroll;
 }
+
+/* Materializeのfloatバグを回避するためのカスタムグリッド */
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media only screen and (min-width: 601px) {
+  .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media only screen and (min-width: 993px) {
+  .post-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
