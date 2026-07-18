@@ -14,16 +14,16 @@ const iconClassMap = {
 ---
 
 <div class="card hoverable" style="display: flex; flex-direction: column; justify-content: space-between; border-radius: 8px; overflow: hidden; margin: 0;">
-  <div class="card-content" style="padding: 24px;">
+  <a href={post.url} class="card-content" style="display: block; padding: 24px; text-decoration: none; color: inherit;">
     <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 1.2rem;">
       <div class="indigo lighten-5 indigo-text text-darken-2" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;">
         <i class={iconClassMap[post.frontmatter.iconStyle as keyof typeof iconClassMap] ?? 'material-icons-outlined'} style="font-size: 25px;">{post.frontmatter.icon || 'article'}</i>
       </div>
       
       <span class="card-title" style="margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.4;">
-        <a href={post.url} class="grey-text text-darken-4" style="text-decoration: none; transition: color 0.2s;">
+        <span class="post-title" style="transition: color 0.2s;">
           {post.frontmatter.title}
-        </a>
+        </span>
       </span>
     </div>
 
@@ -49,7 +49,7 @@ const iconClassMap = {
     <p class="grey-text text-darken-3" style="font-size: 0.95rem; line-height: 1.6; margin: 0;">
       {post.frontmatter.description}
     </p>
-  </div>
+  </a>
 
   <div class="card-action" style="background: transparent; border-top: 1px solid rgba(0,0,0,0.06); padding: 16px 24px;">
     <div style="display: flex; flex-wrap: wrap; gap: 6px;">
@@ -64,8 +64,11 @@ const iconClassMap = {
 
 <style>
   /* Materializeデフォルトのリンク色や、aタグ化したchipの挙動をブログ用に微調整 */
-  .card-title a:hover {
-    color: #3f51b5 !important; /* ホバー時にインディゴ色に */
+  .post-title {
+    color: #212121; /* text-darken-4 の色を代替 */
+  }
+  .card-content:hover .post-title {
+    color: #3f51b5; /* ホバー時にインディゴ色に */
   }
   .card-action a.chip {
     text-transform: none;
