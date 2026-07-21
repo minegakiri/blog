@@ -32,7 +32,7 @@ const tocHeadings = headings.filter((h: any) => h.depth === 2 || h.depth === 3);
           <div class="tags" style="display: flex; flex-wrap: wrap; gap: 8px;">
             {frontmatter.tags.map((tag: string) => (
               <a href={`/tags/${tag}`} class="chip waves-effect waves-purple grey lighten-4 grey-text text-darken-3" style="display: inline-flex; align-items: center; height: 32px; line-height: 32px; border-radius: 16px; padding: 0 12px;">
-                <i class="material-icons left" style="font-size: 14px; margin-right: 4px; line-height: 32px;">label</i>
+                <span style="color: #9e9e9e; margin-right: 4px; font-weight: 500;">#</span>
                 {tag}
               </a>
             ))}
